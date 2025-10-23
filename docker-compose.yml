@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    container_name: mi_flask_app
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://root:root@mongo:27017/CETI?authSource=admin
+    depends_on:
+      - mongo
+    volumes:
+      - .:/app
+
+  mongo:
+    image: mongo:latest
+    container_name: mi_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: CETI
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+
+volumes:
+  mongo_data:
